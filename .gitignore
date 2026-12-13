@@ -20,3 +20,6 @@ local.properties
 *.keystore
 *.jks
 key.properties
+
+# Instructions Claude Code — gardées en local uniquement, pas dans le dépôt
+CLAUDE.md

@@ -1,4 +1,4 @@
-# Flip 7 Score
+# Basic Flip Score
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
@@ -36,7 +36,7 @@ L'APK de release n'est pour l'instant signé qu'avec la clé debug (voir les com
 
 Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [`LICENSE`](LICENSE).
 
-Flip 7 Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
+Basic Flip Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
 
 ## Contribuer
 
@@ -56,4 +56,4 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE).
 
-Flip 7 Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.
+Basic Flip Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.

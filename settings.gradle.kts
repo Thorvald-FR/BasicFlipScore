@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Flip7Score"
+rootProject.name = "BasicFlipScore"
 
 include(":app")
