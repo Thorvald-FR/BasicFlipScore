@@ -49,13 +49,16 @@ jobs:
         run: |
           echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | tr -d '\n\r' | base64 -d > "$RUNNER_TEMP/release.jks"
 
-      - name: Build release APK
+      - name: Build release APK (foss flavor)
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        # L'APK publiée sur GitHub Releases (et reprise par IzzyOnDroid/Obtainium) est la variante
+        # "foss" : la variante "play" (sans lien de don, cf. BuildConfig.SHOW_DONATE) est réservée
+        # au Play Store et publiée séparément via bundlePlayRelease (voir README).
+        run: ./gradlew assembleFossRelease --no-daemon
 
       - name: Remove decoded keystore
         if: always()
@@ -63,7 +66,7 @@ jobs:
 
       - name: Verify APK signature
         run: |
-          APK_PATH="app/build/outputs/apk/release/app-release.apk"
+          APK_PATH="app/build/outputs/apk/foss/release/app-foss-release.apk"
           BUILD_TOOLS_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools"
           LATEST_BUILD_TOOLS=$(ls "$BUILD_TOOLS_DIR" | sort -V | tail -n1)
           APKSIGNER="$BUILD_TOOLS_DIR/$LATEST_BUILD_TOOLS/apksigner"
@@ -87,7 +90,7 @@ jobs:
           VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
           APK_NAME="BasicFlipScore-v${VERSION_NAME}.apk"
           mkdir -p release-out
-          cp app/build/outputs/apk/release/app-release.apk "release-out/${APK_NAME}"
+          cp app/build/outputs/apk/foss/release/app-foss-release.apk "release-out/${APK_NAME}"
           echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
           echo "apk_path=release-out/${APK_NAME}" >> "$GITHUB_OUTPUT"
 

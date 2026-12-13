@@ -10,7 +10,8 @@
     <string name="remove_player">Удалить этого игрока</string>
     <string name="menu_open">Другие параметры</string>
     <string name="menu_license">Условия и лицензия</string>
-    <string name="menu_support">Поддержать разработчика</string>
+    <string name="menu_support_liberapay">Поддержать разработчика (Liberapay)</string>
+    <string name="menu_support_github_sponsors">Поддержать разработчика (GitHub Sponsors)</string>
     <string name="license_dialog_title">Условия использования</string>
     <string name="license_dialog_close">Закрыть</string>
 </resources>

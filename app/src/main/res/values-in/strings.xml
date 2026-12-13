@@ -10,7 +10,8 @@
     <string name="remove_player">Hapus pemain ini</string>
     <string name="menu_open">Opsi lainnya</string>
     <string name="menu_license">Syarat &amp; lisensi</string>
-    <string name="menu_support">Dukung pengembang</string>
+    <string name="menu_support_liberapay">Dukung pengembang (Liberapay)</string>
+    <string name="menu_support_github_sponsors">Dukung pengembang (GitHub Sponsors)</string>
     <string name="license_dialog_title">Syarat Penggunaan</string>
     <string name="license_dialog_close">Tutup</string>
 </resources>

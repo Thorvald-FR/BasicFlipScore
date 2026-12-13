@@ -32,6 +32,22 @@ android {
         versionName = "1.0.1"
     }
 
+    // Google Play interdit tout lien de don/paiement externe direct vers le développeur
+    // (ce n'est pas une exception de sa politique de paiement) — "foss" (GitHub Releases,
+    // F-Droid, IzzyOnDroid, Obtainium) montre le lien de don, "play" ne le montre jamais.
+    // Voir BuildConfig.SHOW_DONATE, utilisé par OverflowMenu dans ScoreScreen.kt.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("foss") {
+            dimension = "distribution"
+            buildConfigField("boolean", "SHOW_DONATE", "true")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "SHOW_DONATE", "false")
+        }
+    }
+
     signingConfigs {
         create("release") {
             val storeFilePath = releaseSigningProp("storeFile", "RELEASE_STORE_FILE")
@@ -67,6 +83,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

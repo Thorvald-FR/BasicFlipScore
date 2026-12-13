@@ -10,7 +10,8 @@
     <string name="remove_player">Remover este jogador</string>
     <string name="menu_open">Mais opções</string>
     <string name="menu_license">Termos e licença</string>
-    <string name="menu_support">Apoiar o desenvolvedor</string>
+    <string name="menu_support_liberapay">Apoiar o desenvolvedor (Liberapay)</string>
+    <string name="menu_support_github_sponsors">Apoiar o desenvolvedor (GitHub Sponsors)</string>
     <string name="license_dialog_title">Termos de uso</string>
     <string name="license_dialog_close">Fechar</string>
 </resources>

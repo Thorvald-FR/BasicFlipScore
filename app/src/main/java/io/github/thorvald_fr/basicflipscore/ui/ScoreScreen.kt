@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.thorvald_fr.basicflipscore.BuildConfig
 import io.github.thorvald_fr.basicflipscore.R
 import io.github.thorvald_fr.basicflipscore.ui.components.AppLogo
 import io.github.thorvald_fr.basicflipscore.ui.components.SparkleOverlay
@@ -69,7 +70,8 @@ import io.github.thorvald_fr.basicflipscore.ui.theme.CardTeal
 import io.github.thorvald_fr.basicflipscore.ui.theme.CardYellow
 import io.github.thorvald_fr.basicflipscore.ui.theme.Ink
 
-private const val PAYPAL_URL = "https://paypal.me/bertrandlaine"
+private const val LIBERAPAY_URL = "https://liberapay.com/Thorvald-FR"
+private const val GITHUB_SPONSORS_URL = "https://github.com/sponsors/Thorvald-FR"
 
 @Composable
 fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
@@ -171,13 +173,22 @@ private fun OverflowMenu(onShowLicense: () -> Unit) {
                     onShowLicense()
                 },
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.menu_support)) },
-                onClick = {
-                    expanded = false
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PAYPAL_URL)))
-                },
-            )
+            if (BuildConfig.SHOW_DONATE) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.menu_support_liberapay)) },
+                    onClick = {
+                        expanded = false
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(LIBERAPAY_URL)))
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.menu_support_github_sponsors)) },
+                    onClick = {
+                        expanded = false
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_SPONSORS_URL)))
+                    },
+                )
+            }
         }
     }
 }

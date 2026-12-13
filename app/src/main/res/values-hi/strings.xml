@@ -10,7 +10,8 @@
     <string name="remove_player">इस खिलाड़ी को हटाएं</string>
     <string name="menu_open">अधिक विकल्प</string>
     <string name="menu_license">शर्तें और लाइसेंस</string>
-    <string name="menu_support">डेवलपर को सपोर्ट करें</string>
+    <string name="menu_support_liberapay">डेवलपर को सपोर्ट करें (Liberapay)</string>
+    <string name="menu_support_github_sponsors">डेवलपर को सपोर्ट करें (GitHub Sponsors)</string>
     <string name="license_dialog_title">उपयोग की शर्तें</string>
     <string name="license_dialog_close">बंद करें</string>
 </resources>

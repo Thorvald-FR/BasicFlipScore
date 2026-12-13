@@ -45,6 +45,18 @@ Prérequis : JDK 17 (aucun téléchargement automatique de toolchain — compati
 
 La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas). Un tag `vX.Y` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
 
+### Variantes (flavors)
+
+Deux variantes (`productFlavors`, dimension `distribution`), même `applicationId` :
+
+- **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Affiche le lien de don (Liberapay/GitHub Sponsors).
+- **`play`** — Google Play uniquement. Ne contient **aucun** lien de don ni de paiement externe (politique de paiement Google Play).
+
+```powershell
+.\gradlew.bat assembleFossRelease   # APK release foss, publiée par .github/workflows/release.yml
+.\gradlew.bat bundlePlayRelease     # AAB release play, à envoyer manuellement sur la Play Console
+```
+
 ## Confidentialité
 
 Voir [`PRIVACY.md`](PRIVACY.md) — en résumé : aucune donnée collectée, aucune permission réseau.
@@ -61,7 +73,9 @@ Les *issues* et *pull requests* sont bienvenues. Le projet reste volontairement 
 
 ## Soutenir le développeur
 
-[paypal.me/bertrandlaine](https://paypal.me/bertrandlaine)
+[Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
+
+Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases, F-Droid, IzzyOnDroid, Obtainium) — la politique de paiement de Google Play interdit tout lien de don externe direct, donc la variante **play** (Google Play) n'en contient aucun. Voir « Variantes (flavors) » ci-dessous.
 
 ---
 
@@ -83,6 +97,24 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 -->
 
 Signing certificate SHA-256 fingerprint, to verify the downloaded APK: `<SHA256>`
+
+### Flavors
+
+Two product flavors (`distribution` dimension), same `applicationId`:
+
+- **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Shows the donation link (Liberapay/GitHub Sponsors).
+- **`play`** — Google Play only. Contains **no** donation or external payment link (Google Play payment policy).
+
+```powershell
+.\gradlew.bat assembleFossRelease   # foss release APK, published by .github/workflows/release.yml
+.\gradlew.bat bundlePlayRelease     # play release AAB, uploaded manually to the Play Console
+```
+
+### Support the developer
+
+[Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
+
+These links only appear in the **foss** flavor (GitHub Releases, F-Droid, IzzyOnDroid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above.
 
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE). Privacy policy: [`PRIVACY.md`](PRIVACY.md) — no data collected, no network permission.
 
