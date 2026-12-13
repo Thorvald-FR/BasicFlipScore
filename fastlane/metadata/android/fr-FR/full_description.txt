@@ -1,4 +1,4 @@
-Basic Flip Score est une petite application mono-écran pour compter les points du jeu de cartes Flip 7.
+Tous les joueurs sur un seul écran : Basic Flip Score est une petite application mono-écran pour compter les points du jeu de cartes Flip 7.
 
 Fonctionnalités :
 * Objectif de points éditable

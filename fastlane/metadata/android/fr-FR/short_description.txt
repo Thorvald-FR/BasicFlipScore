@@ -1,1 +1,1 @@
-Compteur de points simple et hors ligne pour le jeu de cartes Flip 7.
+Tous les joueurs sur un seul écran : compteur de points simple pour Flip 7

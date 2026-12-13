@@ -1,1 +1,1 @@
-Simple, offline score counter for the Flip 7 card game.
+All players on one screen: a simple, offline score counter for Flip 7

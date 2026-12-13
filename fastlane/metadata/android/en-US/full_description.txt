@@ -1,4 +1,4 @@
-Basic Flip Score is a small, single-screen app for keeping score in the Flip 7 card game.
+All players on one screen: Basic Flip Score is a small, single-screen app for keeping score in the Flip 7 card game.
 
 Features:
 * Editable target score
