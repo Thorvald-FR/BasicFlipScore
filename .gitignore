@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+local.properties
+
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# Keystores de signature — ne jamais committer de clé de release
+*.keystore
+*.jks
+key.properties

@@ -1,0 +1,59 @@
+# Flip 7 Score
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
+Petite application Android mono-écran pour compter les points du jeu de cartes **Flip 7**.
+
+*A small single-screen Android app for scoring the **Flip 7** card game (English below).*
+
+## Fonctionnalités
+
+- Objectif de points éditable.
+- Liste de joueurs (nom éditable, score total, historique des manches saisi et corrigeable manche par manche).
+- Détection automatique de la victoire (joueur atteignant l'objectif), avec animation de paillettes et podium.
+- Redémarrage de partie en conservant les mêmes joueurs.
+- Sauvegarde automatique des joueurs et de l'objectif (aucune autre donnée) — reprise au prochain démarrage.
+- Thème clair/sombre suivant le thème système.
+- Interface traduite en 9 langues : anglais, français, espagnol, portugais, hindi, indonésien, russe, allemand, italien.
+- 100 % hors ligne : aucune collecte de données, aucun compte, aucune publicité, aucun achat intégré, aucune dépendance Google Play Services.
+
+## Build
+
+Projet Gradle Kotlin/Compose, un seul module `:app`.
+
+```powershell
+.\gradlew.bat assembleDebug     # APK debug
+.\gradlew.bat assembleRelease   # APK release (R8 minify + shrink resources)
+.\gradlew.bat test              # tests unitaires
+.\gradlew.bat lint              # Android Lint
+```
+
+Prérequis : JDK 17, Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
+
+L'APK de release n'est pour l'instant signé qu'avec la clé debug (voir les commentaires dans `app/build.gradle.kts`) — un vrai keystore de release reste à produire avant toute publication sur un store qui exige sa propre signature (Google Play, Amazon Appstore). F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas.
+
+## Licence
+
+Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [`LICENSE`](LICENSE).
+
+Flip 7 Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
+
+## Contribuer
+
+Les *issues* et *pull requests* sont bienvenues. Le projet reste volontairement simple (pas de Hilt, pas de Room, pas de multi-module) — merci de garder cet esprit dans vos contributions.
+
+## Soutenir le développeur
+
+[paypal.me/bertrandlaine](https://paypal.me/bertrandlaine)
+
+---
+
+## English
+
+A small single-screen Android app for scoring the **Flip 7** card game: editable target score, player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection (first player to reach the target) with a sparkle animation and podium, and "new game" that keeps the same players. Players and target score are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
+
+Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
+
+Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE).
+
+Flip 7 Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.

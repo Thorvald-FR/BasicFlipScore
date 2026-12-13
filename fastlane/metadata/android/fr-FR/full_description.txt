@@ -1,0 +1,14 @@
+Flip 7 Score est une petite application mono-écran pour compter les points du jeu de cartes Flip 7.
+
+Fonctionnalités :
+* Objectif de points éditable
+* Nombre de joueurs libre (2 minimum), noms éditables
+* Saisie des manches une par une, corrigeable après coup
+* Détection automatique de la victoire avec animation de paillettes et podium à partir de 3 joueurs
+* Bouton « Nouvelle partie » qui conserve les mêmes joueurs et le même objectif
+* Thème clair et sombre, suit le réglage du système
+* Disponible en français, anglais, espagnol, portugais, hindi, indonésien, russe, allemand et italien
+
+Entièrement hors ligne, sans compte, sans publicité, sans achat intégré, sans pistage, sans analytique. Les joueurs et l'objectif de points sont sauvegardés localement sur votre appareil uniquement ; l'historique des manches n'est pas conservé. Aucune dépendance aux services Google Play.
+
+Flip 7 Score est un outil non officiel, réalisé par un fan. Il n'est ni produit, ni approuvé, ni affilié à l'éditeur ou au détenteur des droits du jeu de cartes Flip 7.

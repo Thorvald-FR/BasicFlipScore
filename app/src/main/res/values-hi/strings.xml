@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_subtitle">स्कोर काउंटर</string>
+    <string name="target_score_label">लक्ष्य स्कोर</string>
+    <string name="player_name_default">खिलाड़ी %1$d</string>
+    <string name="add_player">खिलाड़ी जोड़ें</string>
+    <string name="new_game">नया गेम</string>
+    <string name="winner_banner">%1$s ने गेम जीत लिया!</string>
+    <string name="points_suffix">अंक</string>
+    <string name="remove_player">इस खिलाड़ी को हटाएं</string>
+    <string name="menu_open">अधिक विकल्प</string>
+    <string name="menu_license">शर्तें और लाइसेंस</string>
+    <string name="menu_support">डेवलपर को सपोर्ट करें</string>
+    <string name="license_dialog_title">उपयोग की शर्तें</string>
+    <string name="license_dialog_close">बंद करें</string>
+</resources>

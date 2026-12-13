@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_subtitle">счётчик очков</string>
+    <string name="target_score_label">Целевой счёт</string>
+    <string name="player_name_default">Игрок %1$d</string>
+    <string name="add_player">Добавить игрока</string>
+    <string name="new_game">Новая игра</string>
+    <string name="winner_banner">%1$s выиграл(а) партию!</string>
+    <string name="points_suffix">очк</string>
+    <string name="remove_player">Удалить этого игрока</string>
+    <string name="menu_open">Другие параметры</string>
+    <string name="menu_license">Условия и лицензия</string>
+    <string name="menu_support">Поддержать разработчика</string>
+    <string name="license_dialog_title">Условия использования</string>
+    <string name="license_dialog_close">Закрыть</string>
+</resources>

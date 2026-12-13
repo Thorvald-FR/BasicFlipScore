@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#14121A</color>
+    <color name="surface">#1E1B26</color>
+    <color name="surface_alt">#272230</color>
+    <color name="chalk">#F4EFE6</color>
+    <color name="chalk_dim">#8A8591</color>
+    <color name="card_red">#E8483C</color>
+    <color name="card_yellow">#F2B705</color>
+    <color name="card_teal">#1FA6A0</color>
+    <color name="card_orange">#F2780C</color>
+</resources>

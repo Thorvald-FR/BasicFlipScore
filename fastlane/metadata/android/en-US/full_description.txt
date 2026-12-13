@@ -1,0 +1,14 @@
+Flip 7 Score is a small, single-screen app for keeping score in the Flip 7 card game.
+
+Features:
+* Editable target score
+* Any number of players (2 minimum), with editable names
+* Round-by-round score entry, correctable after the fact
+* Automatic win detection with a sparkle animation and a podium for 3+ players
+* "New game" button that keeps the same players and target score
+* Light and dark theme, follows the system setting
+* Available in English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German and Italian
+
+Fully offline, no account, no ads, no in-app purchases, no tracking, no analytics. Players and target score are saved locally on your device only; round history is not persisted. No Google Play Services dependency.
+
+Flip 7 Score is an unofficial, fan-made tool. It is not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.

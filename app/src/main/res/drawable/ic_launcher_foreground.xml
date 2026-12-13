@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back card, tilted left, teal -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-11">
+        <path
+            android:fillColor="#1FA6A0"
+            android:pathData="M32,24 L76,24 L76,84 L32,84 Z" />
+    </group>
+    <!-- Front card, tilted right, yellow, with a red pip -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="11">
+        <path
+            android:fillColor="#F2B705"
+            android:pathData="M32,24 L76,24 L76,84 L32,84 Z" />
+        <path
+            android:fillColor="#E8483C"
+            android:pathData="M46,46 L62,46 L62,62 L46,62 Z" />
+    </group>
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_subtitle">contador de pontos</string>
+    <string name="target_score_label">Pontuação alvo</string>
+    <string name="player_name_default">Jogador %1$d</string>
+    <string name="add_player">Adicionar jogador</string>
+    <string name="new_game">Nova partida</string>
+    <string name="winner_banner">%1$s venceu a partida!</string>
+    <string name="points_suffix">pts</string>
+    <string name="remove_player">Remover este jogador</string>
+    <string name="menu_open">Mais opções</string>
+    <string name="menu_license">Termos e licença</string>
+    <string name="menu_support">Apoiar o desenvolvedor</string>
+    <string name="license_dialog_title">Termos de uso</string>
+    <string name="license_dialog_close">Fechar</string>
+</resources>
