@@ -17,6 +17,19 @@ Petite application Android mono-écran pour compter les points du jeu de cartes 
 - Interface traduite en 9 langues : anglais, français, espagnol, portugais, hindi, indonésien, russe, allemand, italien.
 - 100 % hors ligne : aucune collecte de données, aucun compte, aucune publicité, aucun achat intégré, aucune dépendance Google Play Services.
 
+## Installation / Téléchargement
+
+- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — APK signé, publié automatiquement à chaque tag `vX.Y.Z`.
+- [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicFlipScore)
+
+<!-- Badges à ajouter une fois publié sur ces stores :
+[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/io.github.thorvald_fr.basicflipscore)
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/io.github.thorvald_fr.basicflipscore)
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basicflipscore)
+-->
+
+Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé : `<SHA256>`
+
 ## Build
 
 Projet Gradle Kotlin/Compose, un seul module `:app`.
@@ -40,7 +53,7 @@ Voir [`PRIVACY.md`](PRIVACY.md) — en résumé : aucune donnée collectée, auc
 
 Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [`LICENSE`](LICENSE).
 
-Basic Flip Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7. Politique de confidentialité : https://github.com/Thorvald-FR/BasicFlipScore/blob/master/PRIVACY.md
+Basic Flip Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
 
 ## Contribuer
 
@@ -58,6 +71,19 @@ A small single-screen Android app for scoring the **Flip 7** card game: editable
 
 Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 
+### Installation / Download
+
+- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — signed APK, published automatically on every `vX.Y.Z` tag.
+- [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicFlipScore)
+
+<!-- Badges to add once published on these stores:
+[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/io.github.thorvald_fr.basicflipscore)
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/io.github.thorvald_fr.basicflipscore)
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basicflipscore)
+-->
+
+Signing certificate SHA-256 fingerprint, to verify the downloaded APK: `<SHA256>`
+
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE). Privacy policy: [`PRIVACY.md`](PRIVACY.md) — no data collected, no network permission.
 
-Basic Flip Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game. Privacy policy: https://github.com/Thorvald-FR/BasicFlipScore/blob/master/PRIVACY.md
+Basic Flip Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.
