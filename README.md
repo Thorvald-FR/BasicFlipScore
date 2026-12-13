@@ -28,7 +28,7 @@ Projet Gradle Kotlin/Compose, un seul module `:app`.
 .\gradlew.bat lint              # Android Lint
 ```
 
-Prérequis : JDK 17, Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
+Prérequis : JDK 17 (aucun téléchargement automatique de toolchain — compatible avec un environnement de build sans accès réseau, comme F-Droid), Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
 
 La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas). Un tag `vX.Y` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
 
