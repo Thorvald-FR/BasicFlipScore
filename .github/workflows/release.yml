@@ -19,6 +19,31 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
+
+      # settings.gradle.kts et gradle/gradle-daemon-jvm.properties ont déjà réintroduit ce
+      # provisioning par erreur une fois (sync IDE local) : les serveurs de build F-Droid n'ont
+      # pas d'accès réseau, donc l'un ou l'autre casserait leur build silencieusement en local
+      # mais pas forcément ici — on le bloque explicitement avant d'aller plus loin.
+      - name: Guard against foojay JDK auto-provisioning (F-Droid compatibility)
+        run: |
+          if grep -q "foojay" settings.gradle.kts; then
+            echo "::error::settings.gradle.kts référence foojay — provisioning JDK incompatible avec les serveurs de build F-Droid (pas d'accès réseau). Supprime cette référence avant de publier." >&2
+            exit 1
+          fi
+          if [ -f gradle/gradle-daemon-jvm.properties ]; then
+            echo "::error::gradle/gradle-daemon-jvm.properties est présent — ce fichier déclenche un provisioning JDK via foojay, incompatible avec F-Droid. Supprime-le avant de publier." >&2
+            exit 1
+          fi
+
+      - name: Guard tag matches versionName
+        run: |
+          VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$TAG_VERSION" != "$VERSION_NAME" ]; then
+            echo "::error::Le tag poussé (${GITHUB_REF_NAME}) ne correspond pas à versionName (\"${VERSION_NAME}\") dans app/build.gradle.kts." >&2
+            exit 1
+          fi
 
       - name: Decode release keystore
         run: |
@@ -36,6 +61,26 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
 
+      - name: Verify APK signature
+        run: |
+          APK_PATH="app/build/outputs/apk/release/app-release.apk"
+          BUILD_TOOLS_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools"
+          LATEST_BUILD_TOOLS=$(ls "$BUILD_TOOLS_DIR" | sort -V | tail -n1)
+          APKSIGNER="$BUILD_TOOLS_DIR/$LATEST_BUILD_TOOLS/apksigner"
+
+          VERIFY_OUTPUT=$("$APKSIGNER" verify --print-certs "$APK_PATH") || {
+            echo "::error::L'APK release n'est pas signée, ou sa signature est invalide." >&2
+            exit 1
+          }
+          echo "$VERIFY_OUTPUT"
+
+          FINGERPRINT=$(echo "$VERIFY_OUTPUT" | grep "certificate SHA-256 digest" | head -n1 | sed 's/^.*: //')
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::error::Impossible de lire l'empreinte SHA-256 du certificat de signature." >&2
+            exit 1
+          fi
+          echo "Empreinte SHA-256 du certificat de signature : $FINGERPRINT"
+
       - name: Rename APK
         id: rename
         run: |
@@ -43,9 +88,37 @@ jobs:
           APK_NAME="BasicFlipScore-v${VERSION_NAME}.apk"
           mkdir -p release-out
           cp app/build/outputs/apk/release/app-release.apk "release-out/${APK_NAME}"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
           echo "apk_path=release-out/${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate SHA-256 checksum
+        id: checksum
+        working-directory: release-out
+        run: |
+          sha256sum "${{ steps.rename.outputs.apk_name }}" > "${{ steps.rename.outputs.apk_name }}.sha256"
+          echo "sha256_path=release-out/${{ steps.rename.outputs.apk_name }}.sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Build release notes from fastlane changelogs
+        id: notes
+        run: |
+          VERSION_CODE=$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts)
+          EN_CHANGELOG="fastlane/metadata/android/en-US/changelogs/${VERSION_CODE}.txt"
+          FR_CHANGELOG="fastlane/metadata/android/fr-FR/changelogs/${VERSION_CODE}.txt"
+          NOTES_PATH="release-out/notes.md"
+
+          {
+            cat "$EN_CHANGELOG"
+            echo
+            echo "---"
+            echo
+            cat "$FR_CHANGELOG"
+          } > "$NOTES_PATH"
+          echo "notes_path=$NOTES_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ steps.rename.outputs.apk_path }}
+          body_path: ${{ steps.notes.outputs.notes_path }}
+          files: |
+            ${{ steps.rename.outputs.apk_path }}
+            ${{ steps.checksum.outputs.sha256_path }}
