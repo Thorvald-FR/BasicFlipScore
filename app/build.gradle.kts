@@ -1,7 +1,24 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Clé de release : lue depuis key.properties (hors dépôt, voir key.properties.example)
+// avec repli sur des variables d'environnement pour la CI (voir .github/workflows/release.yml).
+// Si ni l'un ni l'autre n'est disponible, releaseSigningConfig reste non signée : F-Droid et
+// IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK avec leur propre clé,
+// donc l'absence de signature locale ne doit jamais faire échouer le build.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun releaseSigningProp(propertyKey: String, envVar: String): String? =
+    keystoreProperties.getProperty(propertyKey) ?: System.getenv(envVar)
 
 android {
     namespace = "io.github.thorvald_fr.basicflipscore"
@@ -15,14 +32,27 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            val storeFilePath = releaseSigningProp("storeFile", "RELEASE_STORE_FILE")
+            if (storeFilePath != null) {
+                storeFile = rootProject.file(storeFilePath)
+                storePassword = releaseSigningProp("storePassword", "RELEASE_STORE_PASSWORD")
+                keyAlias = releaseSigningProp("keyAlias", "RELEASE_KEY_ALIAS")
+                keyPassword = releaseSigningProp("keyPassword", "RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            // Pas encore de keystore de release dédié (à créer avant la publication
-            // Google Play / Amazon) — la signature debug permet d'installer et de tester
-            // ce build type en attendant.
-            signingConfig = signingConfigs.getByName("debug")
+            // Signée uniquement si key.properties ou les variables d'environnement
+            // RELEASE_* ci-dessus sont renseignées ; sinon APK release non signée (cf.
+            // commentaire au-dessus de keystoreProperties).
+            signingConfig = signingConfigs.getByName("release")
+                .takeIf { it.storeFile != null }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

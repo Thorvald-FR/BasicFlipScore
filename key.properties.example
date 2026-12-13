@@ -1,0 +1,12 @@
+# Copier ce fichier en "key.properties" (hors dépôt, voir .gitignore) et renseigner
+# les vraies valeurs. Les quatre champs sont requis ensemble ; si ce fichier est absent,
+# le build release reste possible mais produit un APK non signé (voir app/build.gradle.kts).
+#
+# Keystore PKCS12 (type par défaut de keytool moderne) : keyPassword doit être identique
+# à storePassword — PKCS12 n'a qu'un seul mot de passe, partagé par le magasin et la clé.
+
+# Chemin vers le keystore, absolu ou relatif à la racine du dépôt.
+storeFile=../basicflipscore-release.jks
+storePassword=CHANGE_ME
+keyAlias=basicflipscore
+keyPassword=CHANGE_ME

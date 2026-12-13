@@ -30,7 +30,7 @@ Projet Gradle Kotlin/Compose, un seul module `:app`.
 
 Prérequis : JDK 17, Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
 
-L'APK de release n'est pour l'instant signé qu'avec la clé debug (voir les commentaires dans `app/build.gradle.kts`) — un vrai keystore de release reste à produire avant toute publication sur un store qui exige sa propre signature (Google Play, Amazon Appstore). F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas.
+La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas). Un tag `vX.Y` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
 
 ## Licence
 
