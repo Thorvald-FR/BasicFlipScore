@@ -11,6 +11,11 @@ local.properties
 
 .idea/
 
+# Régénéré par certains IDE (sync Gradle) avec un provisioning JDK via foojay,
+# incompatible avec les serveurs de build F-Droid (pas d'accès réseau) — voir
+# commit d0cd79e. Ne doit plus jamais être commité.
+gradle/gradle-daemon-jvm.properties
+
 # Keystores de signature — ne jamais committer de clé de release
 *.keystore
 *.jks
