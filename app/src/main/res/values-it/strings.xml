@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="logo_subtitle">contatore di punti</string>
+    <string name="logo_subtitle">contatore di punti per Flip 7</string>
     <string name="target_score_label">Punteggio obiettivo</string>
     <string name="player_name_default">Giocatore %1$d</string>
     <string name="add_player">Aggiungi giocatore</string>

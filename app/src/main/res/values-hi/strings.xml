@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="logo_subtitle">स्कोर काउंटर</string>
+    <string name="logo_subtitle">फ्लिप 7 के लिए स्कोर काउंटर</string>
     <string name="target_score_label">लक्ष्य स्कोर</string>
     <string name="player_name_default">खिलाड़ी %1$d</string>
     <string name="add_player">खिलाड़ी जोड़ें</string>

@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.thorvald_fr.basicflipscore.R
 import io.github.thorvald_fr.basicflipscore.ui.theme.CardRed
@@ -68,9 +69,11 @@ fun AppLogo(modifier: Modifier = Modifier) {
         }
         Column(modifier = Modifier.padding(start = 12.dp)) {
             Text(
-                text = "Flip 7",
+                text = stringResource(R.string.logo_title),
                 style = MaterialTheme.typography.displayLarge,
                 color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(R.string.logo_subtitle),

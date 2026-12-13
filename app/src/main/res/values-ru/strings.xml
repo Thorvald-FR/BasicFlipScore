@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="logo_subtitle">счётчик очков</string>
+    <string name="logo_subtitle">счётчик очков для Flip 7</string>
     <string name="target_score_label">Целевой счёт</string>
     <string name="player_name_default">Игрок %1$d</string>
     <string name="add_player">Добавить игрока</string>

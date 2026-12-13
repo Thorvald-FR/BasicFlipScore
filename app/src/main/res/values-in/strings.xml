@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="logo_subtitle">penghitung skor</string>
+    <string name="logo_subtitle">penghitung skor untuk Flip 7</string>
     <string name="target_score_label">Skor target</string>
     <string name="player_name_default">Pemain %1$d</string>
     <string name="add_player">Tambah pemain</string>

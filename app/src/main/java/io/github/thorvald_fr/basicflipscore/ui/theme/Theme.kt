@@ -82,9 +82,12 @@ private val Flip7LightColorScheme = lightColorScheme(
 // unspecified lets every Text — ours (which always passes its own `color =`) and Material's
 // defaults alike — resolve through the active color scheme instead.
 private val Flip7Typography = Typography(
+    // Used only for the app title next to the logo (Logo.kt). Sized down from the Material
+    // default scale so "Basic Flip Score" (longer than the old "Flip 7") still fits on one
+    // line next to the logo icon and the overflow menu on a 360dp-wide screen.
     displayLarge = TextStyle(
         fontWeight = FontWeight.Black,
-        fontSize = 40.sp,
+        fontSize = 22.sp,
         letterSpacing = (-0.5).sp,
     ),
     headlineMedium = TextStyle(

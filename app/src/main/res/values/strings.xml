@@ -5,7 +5,8 @@
 <resources>
     <string name="app_name">Basic Flip Score</string>
     <string name="launcher_label">Flip Score</string>
-    <string name="logo_subtitle">score counter</string>
+    <string name="logo_title">Basic Flip Score</string>
+    <string name="logo_subtitle">score counter for Flip 7</string>
     <string name="target_score_label">Target score</string>
     <string name="player_name_default">Player %1$d</string>
     <string name="add_player">Add a player</string>
