@@ -1,1 +1,2 @@
 Le titre affiché devient Basic Flip Score.
+Le lien de don passe de PayPal à Liberapay et GitHub Sponsors.

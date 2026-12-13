@@ -1,1 +1,2 @@
 Displayed title is now Basic Flip Score.
+Donation link switched from PayPal to Liberapay and GitHub Sponsors.
