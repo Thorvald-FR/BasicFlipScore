@@ -9,12 +9,7 @@ captures/
 
 local.properties
 
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.idea/
 
 # Keystores de signature — ne jamais committer de clé de release
 *.keystore
