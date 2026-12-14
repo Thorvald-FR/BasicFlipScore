@@ -28,8 +28,17 @@ android {
         applicationId = "io.github.thorvald_fr.basicflipscore"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
+    }
+
+    // Bloc de métadonnées chiffré que Google Play ajoute à l'APK/AAB (ex. identifiant d'installation
+    // de la console). F-Droid le signale (dépendance non-FOSS/non vérifiable) et il casse la
+    // reproductibilité du build (contenu chiffré différent à chaque build). Désactivé pour les deux
+    // flavors : foss n'en a de toute façon pas besoin, et play n'en dépend pas non plus.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     // Google Play interdit tout lien de don/paiement externe direct vers le développeur
