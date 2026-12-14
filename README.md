@@ -2,6 +2,8 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+<p align="center"><img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png" alt="Basic Flip Score" width="250"></p>
+
 Petite application Android mono-écran pour compter les points du jeu de cartes **Flip 7**.
 
 *A small single-screen Android app for scoring the **Flip 7** card game (English below).*
@@ -49,7 +51,7 @@ Projet Gradle Kotlin/Compose, un seul module `:app`.
 
 Prérequis : JDK 17 (aucun téléchargement automatique de toolchain — compatible avec un environnement de build sans accès réseau, comme F-Droid), Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
 
-La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid et IzzyOnDroid compilent depuis les sources et signent eux-mêmes l'APK publié, donc ce point ne les concerne pas). Un tag `vX.Y.Z` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
+La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid compile depuis les sources et signe lui-même l'APK qu'il publie, donc ce point ne le concerne pas ; IzzyOnDroid, en revanche, distribue tel quel l'APK signé publié sur GitHub Releases). Un tag `vX.Y.Z` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
 
 ### Variantes (flavors)
 
@@ -86,6 +88,8 @@ Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases
 ---
 
 ## English
+
+<p align="center"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Basic Flip Score" width="250"></p>
 
 A small single-screen Android app for scoring the **Flip 7** card game: editable target score, player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection (first player to reach the target) with a sparkle animation and podium, and "new game" that keeps the same players. Players and target score are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
 
