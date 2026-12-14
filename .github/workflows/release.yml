@@ -49,57 +49,73 @@ jobs:
         run: |
           echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | tr -d '\n\r' | base64 -d > "$RUNNER_TEMP/release.jks"
 
-      - name: Build release APK (foss flavor)
+      - name: Build release APKs (foss + play)
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        # L'APK publiée sur GitHub Releases (et reprise par IzzyOnDroid/Obtainium) est la variante
-        # "foss" : la variante "play" (sans lien de don, cf. BuildConfig.SHOW_DONATE) est réservée
-        # au Play Store et publiée séparément via bundlePlayRelease (voir README).
-        run: ./gradlew assembleFossRelease --no-daemon
+        # "foss" (sans suffixe) est l'APK mise en avant sur GitHub Releases, reprise par
+        # IzzyOnDroid/Obtainium. "play" (sans lien de don, cf. BuildConfig.SHOW_DONATE) est
+        # attachée en plus pour les stores qui interdisent les liens de paiement externes
+        # (voir README) ; les deux sont signées avec la même clé de release.
+        run: ./gradlew assembleFossRelease assemblePlayRelease --no-daemon
 
       - name: Remove decoded keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
 
-      - name: Verify APK signature
+      - name: Verify APK signatures
         run: |
-          APK_PATH="app/build/outputs/apk/foss/release/app-foss-release.apk"
           BUILD_TOOLS_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools"
           LATEST_BUILD_TOOLS=$(ls "$BUILD_TOOLS_DIR" | sort -V | tail -n1)
           APKSIGNER="$BUILD_TOOLS_DIR/$LATEST_BUILD_TOOLS/apksigner"
 
-          VERIFY_OUTPUT=$("$APKSIGNER" verify --print-certs "$APK_PATH") || {
-            echo "::error::L'APK release n'est pas signée, ou sa signature est invalide." >&2
-            exit 1
-          }
-          echo "$VERIFY_OUTPUT"
+          declare -A FINGERPRINTS
+          for FLAVOR in foss play; do
+            APK_PATH="app/build/outputs/apk/${FLAVOR}/release/app-${FLAVOR}-release.apk"
+            VERIFY_OUTPUT=$("$APKSIGNER" verify --print-certs "$APK_PATH") || {
+              echo "::error::L'APK release ${FLAVOR} n'est pas signée, ou sa signature est invalide." >&2
+              exit 1
+            }
+            echo "$VERIFY_OUTPUT"
 
-          FINGERPRINT=$(echo "$VERIFY_OUTPUT" | grep "certificate SHA-256 digest" | head -n1 | sed 's/^.*: //')
-          if [ -z "$FINGERPRINT" ]; then
-            echo "::error::Impossible de lire l'empreinte SHA-256 du certificat de signature." >&2
+            FINGERPRINT=$(echo "$VERIFY_OUTPUT" | grep "certificate SHA-256 digest" | head -n1 | sed 's/^.*: //')
+            if [ -z "$FINGERPRINT" ]; then
+              echo "::error::Impossible de lire l'empreinte SHA-256 du certificat de signature (${FLAVOR})." >&2
+              exit 1
+            fi
+            echo "Empreinte SHA-256 du certificat de signature (${FLAVOR}) : $FINGERPRINT"
+            FINGERPRINTS[$FLAVOR]="$FINGERPRINT"
+          done
+
+          if [ "${FINGERPRINTS[foss]}" != "${FINGERPRINTS[play]}" ]; then
+            echo "::error::Les APK foss et play ne sont pas signées avec la même clé (empreintes différentes)." >&2
             exit 1
           fi
-          echo "Empreinte SHA-256 du certificat de signature : $FINGERPRINT"
 
-      - name: Rename APK
+      - name: Rename APKs
         id: rename
         run: |
           VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
-          APK_NAME="BasicFlipScore-v${VERSION_NAME}.apk"
+          FOSS_APK_NAME="BasicFlipScore-v${VERSION_NAME}.apk"
+          PLAY_APK_NAME="BasicFlipScore-v${VERSION_NAME}-play.apk"
           mkdir -p release-out
-          cp app/build/outputs/apk/foss/release/app-foss-release.apk "release-out/${APK_NAME}"
-          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
-          echo "apk_path=release-out/${APK_NAME}" >> "$GITHUB_OUTPUT"
+          cp app/build/outputs/apk/foss/release/app-foss-release.apk "release-out/${FOSS_APK_NAME}"
+          cp app/build/outputs/apk/play/release/app-play-release.apk "release-out/${PLAY_APK_NAME}"
+          echo "foss_apk_name=${FOSS_APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "foss_apk_path=release-out/${FOSS_APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "play_apk_name=${PLAY_APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "play_apk_path=release-out/${PLAY_APK_NAME}" >> "$GITHUB_OUTPUT"
 
-      - name: Generate SHA-256 checksum
+      - name: Generate SHA-256 checksums
         id: checksum
         working-directory: release-out
         run: |
-          sha256sum "${{ steps.rename.outputs.apk_name }}" > "${{ steps.rename.outputs.apk_name }}.sha256"
-          echo "sha256_path=release-out/${{ steps.rename.outputs.apk_name }}.sha256" >> "$GITHUB_OUTPUT"
+          sha256sum "${{ steps.rename.outputs.foss_apk_name }}" > "${{ steps.rename.outputs.foss_apk_name }}.sha256"
+          sha256sum "${{ steps.rename.outputs.play_apk_name }}" > "${{ steps.rename.outputs.play_apk_name }}.sha256"
+          echo "foss_sha256_path=release-out/${{ steps.rename.outputs.foss_apk_name }}.sha256" >> "$GITHUB_OUTPUT"
+          echo "play_sha256_path=release-out/${{ steps.rename.outputs.play_apk_name }}.sha256" >> "$GITHUB_OUTPUT"
 
       - name: Build release notes from fastlane changelogs
         id: notes
@@ -123,5 +139,7 @@ jobs:
         with:
           body_path: ${{ steps.notes.outputs.notes_path }}
           files: |
-            ${{ steps.rename.outputs.apk_path }}
-            ${{ steps.checksum.outputs.sha256_path }}
+            ${{ steps.rename.outputs.foss_apk_path }}
+            ${{ steps.checksum.outputs.foss_sha256_path }}
+            ${{ steps.rename.outputs.play_apk_path }}
+            ${{ steps.checksum.outputs.play_sha256_path }}

@@ -21,7 +21,7 @@ Petite application Android mono-écran pour compter les points du jeu de cartes 
 
 ## Installation / Téléchargement
 
-- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — APK signé, publié automatiquement à chaque tag `vX.Y.Z`.
+- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — APK signé, publié automatiquement à chaque tag `vX.Y.Z` (`BasicFlipScore-vX.Y.Z.apk`, variante `foss`, avec le lien de don). La release contient aussi `BasicFlipScore-vX.Y.Z-play.apk` (variante `play`, sans aucun lien de paiement externe — voir « Variantes (flavors) » ci-dessous), signée avec la même clé.
 - [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicFlipScore)
 
 <!-- Badges à ajouter une fois publié sur ces stores :
@@ -58,10 +58,13 @@ La signature de release lit `key.properties` (voir `key.properties.example`, à 
 Deux variantes (`productFlavors`, dimension `distribution`), même `applicationId` :
 
 - **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Affiche le lien de don (Liberapay/GitHub Sponsors).
-- **`play`** — Google Play uniquement. Ne contient **aucun** lien de don ni de paiement externe (politique de paiement Google Play).
+- **`play`** — pour Google Play et tout autre store dont la politique interdit les liens de paiement externes. Ne contient **aucun** lien de don ni de paiement externe.
+
+L'APK `-play` (`BasicFlipScore-vX.Y.Z-play.apk`) est aussi attachée aux GitHub Releases, signée avec la même clé que l'APK `foss` — utile pour un store autre que Google Play qui interdirait lui aussi ces liens, sans avoir à passer par la Play Console.
 
 ```powershell
 .\gradlew.bat assembleFossRelease   # APK release foss, publiée par .github/workflows/release.yml
+.\gradlew.bat assemblePlayRelease   # APK release play, aussi publiée par .github/workflows/release.yml
 .\gradlew.bat bundlePlayRelease     # AAB release play, à envoyer manuellement sur la Play Console
 ```
 
@@ -101,7 +104,7 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 
 ### Installation / Download
 
-- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — signed APK, published automatically on every `vX.Y.Z` tag.
+- [GitHub Releases](https://github.com/Thorvald-FR/BasicFlipScore/releases) — signed APK, published automatically on every `vX.Y.Z` tag (`BasicFlipScore-vX.Y.Z.apk`, `foss` flavor, with the donation link). The release also includes `BasicFlipScore-vX.Y.Z-play.apk` (`play` flavor, with no external payment link at all — see "Flavors" below), signed with the same key.
 - [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicFlipScore)
 
 <!-- Badges to add once published on these stores:
@@ -123,10 +126,13 @@ Verification: `apksigner verify --print-certs BasicFlipScore-vX.Y.Z.apk` (the "c
 Two product flavors (`distribution` dimension), same `applicationId`:
 
 - **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Shows the donation link (Liberapay/GitHub Sponsors).
-- **`play`** — Google Play only. Contains **no** donation or external payment link (Google Play payment policy).
+- **`play`** — for Google Play and any other store whose policy forbids external payment links. Contains **no** donation or external payment link at all.
+
+The `-play` APK (`BasicFlipScore-vX.Y.Z-play.apk`) is also attached to GitHub Releases, signed with the same key as the `foss` APK — useful for a store other than Google Play that also forbids these links, without going through the Play Console.
 
 ```powershell
 .\gradlew.bat assembleFossRelease   # foss release APK, published by .github/workflows/release.yml
+.\gradlew.bat assemblePlayRelease   # play release APK, also published by .github/workflows/release.yml
 .\gradlew.bat bundlePlayRelease     # play release AAB, uploaded manually to the Play Console
 ```
 
