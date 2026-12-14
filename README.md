@@ -75,6 +75,10 @@ Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [
 
 Basic Flip Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
 
+## Développement assisté par IA
+
+Le code de cette application a été écrit avec l'assistance de Claude (Anthropic), via Claude Code. Chaque modification a été relue, testée manuellement sur appareil et validée par le développeur, qui en assume l'entière responsabilité.
+
 ## Contribuer
 
 Les *issues* et *pull requests* sont bienvenues. Le projet reste volontairement simple (pas de Hilt, pas de Room, pas de multi-module) — merci de garder cet esprit dans vos contributions.
@@ -131,6 +135,14 @@ Two product flavors (`distribution` dimension), same `applicationId`:
 [Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
 
 These links only appear in the **foss** flavor (GitHub Releases, F-Droid, IzzyOnDroid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above.
+
+### AI-assisted development
+
+The code of this app was written with the assistance of Claude (Anthropic), using Claude Code. Every change was reviewed, manually tested on a device and approved by the developer, who takes full responsibility for it.
+
+### Contributing
+
+Issues and pull requests are welcome. The project stays deliberately simple (no Hilt, no Room, no multi-module) — please keep that spirit in your contributions.
 
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE). Privacy policy: [`PRIVACY.md`](PRIVACY.md) — no data collected, no network permission.
 
