@@ -21,5 +21,9 @@ gradle/gradle-daemon-jvm.properties
 *.jks
 key.properties
 
+# Logs de crash JVM (daemon Gradle à court de mémoire, voir plantages du 2026-12-15)
+hs_err_pid*.log
+replay_pid*.log
+
 # Instructions Claude Code — gardées en local uniquement, pas dans le dépôt
 CLAUDE.md
