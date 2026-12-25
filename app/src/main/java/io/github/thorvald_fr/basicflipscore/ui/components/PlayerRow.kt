@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -56,7 +55,6 @@ fun PlayerRow(
     isWinner: Boolean,
     isLocked: Boolean,
     canRemove: Boolean,
-    onCommitRound: () -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -112,7 +110,6 @@ fun PlayerRow(
             RoundHistoryBar(
                 player = player,
                 enabled = !isLocked,
-                onCommitRound = onCommitRound,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -123,7 +120,6 @@ fun PlayerRow(
 private fun RoundHistoryBar(
     player: PlayerState,
     enabled: Boolean,
-    onCommitRound: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -150,7 +146,6 @@ private fun RoundHistoryBar(
                 RoundInputChip(
                     value = player.pendingInput,
                     onValueChange = { player.pendingInput = it.filter { c -> c.isDigit() } },
-                    onCommit = onCommitRound,
                 )
             }
         }
@@ -206,7 +201,6 @@ private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean) {
 private fun RoundInputChip(
     value: String,
     onValueChange: (String) -> Unit,
-    onCommit: () -> Unit,
 ) {
     val dashColor = MaterialTheme.colorScheme.onSurfaceVariant
     val textColor = MaterialTheme.colorScheme.onBackground
@@ -243,7 +237,6 @@ private fun RoundInputChip(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done,
                 ),
-                keyboardActions = KeyboardActions(onDone = { onCommit() }),
                 modifier = Modifier.size(36.dp).padding(4.dp),
                 decorationBox = { inner ->
                     Box(contentAlignment = Alignment.Center) {

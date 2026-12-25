@@ -2,9 +2,11 @@
 <resources>
     <string name="logo_subtitle">penghitung skor untuk Flip 7</string>
     <string name="target_score_label">Skor target</string>
+    <string name="rounds_played_label">Ronde dimainkan</string>
     <string name="player_name_default">Pemain %1$d</string>
     <string name="add_player">Tambah pemain</string>
     <string name="new_game">Permainan baru</string>
+    <string name="end_round">Akhiri ronde</string>
     <string name="winner_banner">%1$s menang!</string>
     <string name="points_suffix">poin</string>
     <string name="remove_player">Hapus pemain ini</string>

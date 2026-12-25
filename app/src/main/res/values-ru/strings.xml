@@ -2,9 +2,11 @@
 <resources>
     <string name="logo_subtitle">счётчик очков для Flip 7</string>
     <string name="target_score_label">Целевой счёт</string>
+    <string name="rounds_played_label">Сыграно раундов</string>
     <string name="player_name_default">Игрок %1$d</string>
     <string name="add_player">Добавить игрока</string>
     <string name="new_game">Новая игра</string>
+    <string name="end_round">Завершить раунд</string>
     <string name="winner_banner">%1$s выиграл(а) партию!</string>
     <string name="points_suffix">очк</string>
     <string name="remove_player">Удалить этого игрока</string>

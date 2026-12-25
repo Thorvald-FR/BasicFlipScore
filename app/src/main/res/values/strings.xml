@@ -8,9 +8,11 @@
     <string name="logo_title">Basic Flip Score</string>
     <string name="logo_subtitle">score counter for Flip 7</string>
     <string name="target_score_label">Target score</string>
+    <string name="rounds_played_label">Rounds played</string>
     <string name="player_name_default">Player %1$d</string>
     <string name="add_player">Add a player</string>
     <string name="new_game">New game</string>
+    <string name="end_round">End round</string>
     <string name="winner_banner">%1$s won the game!</string>
     <string name="points_suffix">pts</string>
     <string name="remove_player">Remove this player</string>

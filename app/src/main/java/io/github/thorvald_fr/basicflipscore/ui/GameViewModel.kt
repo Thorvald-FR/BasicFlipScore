@@ -77,6 +77,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val isGameOver: Boolean
         get() = winner != null
 
+    /**
+     * Number of rounds completed so far. Derived from the players' round histories (the max,
+     * not e.g. the first player's, so it stays correct even if a player joined partway through
+     * the game and so has fewer rounds recorded than the others) rather than a separate counter,
+     * so it resets for free with [startNewGame] and never drifts from [PlayerState.rounds].
+     */
+    val roundsPlayed: Int
+        get() = players.maxOfOrNull { it.rounds.size } ?: 0
+
     fun addPlayer(name: String? = null) {
         val id = nextId++
         val playerName = name ?: getApplication<Application>().getString(R.string.player_name_default, id)
@@ -89,11 +98,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         players.remove(player)
     }
 
-    fun commitRound(player: PlayerState) {
+    /**
+     * Commits every player's pending round input at once, ending the current round. This is the
+     * only place a round gets committed — there is no longer a per-player immediate commit — so
+     * [winner] is only ever evaluated right after a round ends, never mid-round: all totals
+     * update together here before [winner] is next read, which is what lets several players
+     * reach the target in the same round without the first one locking the rest out. A player
+     * with no pending input gets a 0 for the round instead of being skipped, so every player
+     * ends the round with the same number of rounds recorded.
+     */
+    fun endRound() {
         if (isGameOver) return
-        val value = player.pendingInput.trim().toIntOrNull() ?: return
-        player.rounds.add(RoundEntry(value))
-        player.pendingInput = ""
+        players.forEach { player ->
+            val value = player.pendingInput.trim().toIntOrNull() ?: 0
+            player.rounds.add(RoundEntry(value))
+            player.pendingInput = ""
+        }
     }
 
     fun startNewGame() {

@@ -2,9 +2,11 @@
 <resources>
     <string name="logo_subtitle">contatore di punti per Flip 7</string>
     <string name="target_score_label">Punteggio obiettivo</string>
+    <string name="rounds_played_label">Turni giocati</string>
     <string name="player_name_default">Giocatore %1$d</string>
     <string name="add_player">Aggiungi giocatore</string>
     <string name="new_game">Nuova partita</string>
+    <string name="end_round">Termina turno</string>
     <string name="winner_banner">%1$s ha vinto la partita!</string>
     <string name="points_suffix">pt</string>
     <string name="remove_player">Rimuovi questo giocatore</string>

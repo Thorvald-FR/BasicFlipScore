@@ -66,6 +66,7 @@ import io.github.thorvald_fr.basicflipscore.R
 import io.github.thorvald_fr.basicflipscore.ui.components.AppLogo
 import io.github.thorvald_fr.basicflipscore.ui.components.SparkleOverlay
 import io.github.thorvald_fr.basicflipscore.ui.components.PlayerRow
+import io.github.thorvald_fr.basicflipscore.ui.theme.CardOrange
 import io.github.thorvald_fr.basicflipscore.ui.theme.CardTeal
 import io.github.thorvald_fr.basicflipscore.ui.theme.CardYellow
 import io.github.thorvald_fr.basicflipscore.ui.theme.Ink
@@ -100,7 +101,14 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             }
 
             item {
-                TargetScoreField(viewModel = viewModel, locked = isGameOver)
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                    TargetScoreField(
+                        viewModel = viewModel,
+                        locked = isGameOver,
+                        modifier = Modifier.weight(1f),
+                    )
+                    RoundsPlayedIndicator(count = viewModel.roundsPlayed)
+                }
             }
 
             if (winner != null) {
@@ -119,7 +127,6 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                     isWinner = isGameOver && player === winner,
                     isLocked = isGameOver,
                     canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
-                    onCommitRound = { viewModel.commitRound(player) },
                     onRemove = { viewModel.removePlayer(player) },
                 )
             }
@@ -128,7 +135,17 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                 if (isGameOver) {
                     NewGameButton(onClick = { viewModel.startNewGame() })
                 } else {
-                    AddPlayerButton(onClick = { viewModel.addPlayer() })
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AddPlayerButton(
+                            onClick = { viewModel.addPlayer() },
+                            modifier = Modifier.weight(1f),
+                        )
+                        EndRoundButton(onClick = { viewModel.endRound() })
+                    }
                 }
             }
         }
@@ -250,6 +267,7 @@ private fun Podium(players: List<PlayerState>) {
             PodiumStep(
                 rank = rankIndex + 1,
                 name = top3[rankIndex].name,
+                score = top3[rankIndex].total,
                 color = medalColors[rankIndex],
                 height = stepHeights[rankIndex],
                 modifier = Modifier.weight(1f),
@@ -259,7 +277,7 @@ private fun Podium(players: List<PlayerState>) {
 }
 
 @Composable
-private fun PodiumStep(rank: Int, name: String, color: Color, height: Dp, modifier: Modifier = Modifier) {
+private fun PodiumStep(rank: Int, name: String, score: Int, color: Color, height: Dp, modifier: Modifier = Modifier) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = name,
@@ -283,14 +301,43 @@ private fun PodiumStep(rank: Int, name: String, color: Color, height: Dp, modifi
                 color = Ink,
             )
         }
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "$score " + stringResource(R.string.points_suffix),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
 @Composable
-private fun TargetScoreField(viewModel: GameViewModel, locked: Boolean) {
+private fun RoundsPlayedIndicator(count: Int) {
+    Column(
+        horizontalAlignment = Alignment.End,
+        modifier = Modifier.padding(start = 16.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.rounds_played_label),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = "$count",
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Black,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(top = 4.dp, bottom = 6.dp),
+        )
+    }
+}
+
+@Composable
+private fun TargetScoreField(viewModel: GameViewModel, locked: Boolean, modifier: Modifier = Modifier) {
     val accentColor = MaterialTheme.colorScheme.primary
     val dividerColor = MaterialTheme.colorScheme.outlineVariant
-    Column {
+    Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.target_score_label),
             style = MaterialTheme.typography.bodyMedium,
@@ -329,10 +376,9 @@ private fun TargetScoreField(viewModel: GameViewModel, locked: Boolean) {
 }
 
 @Composable
-private fun AddPlayerButton(onClick: () -> Unit) {
+private fun AddPlayerButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -351,6 +397,26 @@ private fun AddPlayerButton(onClick: () -> Unit) {
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 14.dp),
+        )
+    }
+}
+
+/** Commits every player's pending round input at once (see [GameViewModel.endRound]). */
+@Composable
+private fun EndRoundButton(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(CardOrange)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = stringResource(R.string.end_round),
+            style = MaterialTheme.typography.labelLarge,
+            color = Ink,
         )
     }
 }

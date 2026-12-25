@@ -2,9 +2,11 @@
 <resources>
     <string name="logo_subtitle">फ्लिप 7 के लिए स्कोर काउंटर</string>
     <string name="target_score_label">लक्ष्य स्कोर</string>
+    <string name="rounds_played_label">खेले गए राउंड</string>
     <string name="player_name_default">खिलाड़ी %1$d</string>
     <string name="add_player">खिलाड़ी जोड़ें</string>
     <string name="new_game">नया गेम</string>
+    <string name="end_round">राउंड समाप्त करें</string>
     <string name="winner_banner">%1$s ने गेम जीत लिया!</string>
     <string name="points_suffix">अंक</string>
     <string name="remove_player">इस खिलाड़ी को हटाएं</string>
