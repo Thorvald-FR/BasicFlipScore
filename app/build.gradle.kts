@@ -28,8 +28,8 @@ android {
         applicationId = "io.github.thorvald_fr.basicflipscore"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     // Bloc de métadonnées chiffré que Google Play ajoute à l'APK/AAB (ex. identifiant d'installation

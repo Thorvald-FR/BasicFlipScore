@@ -1,0 +1,1 @@
+Added an "End round" button, a rounds-played counter, and scores on the podium. The winner is now only detected once a round ends, not while it's still being played.
